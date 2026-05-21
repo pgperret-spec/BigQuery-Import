@@ -1,0 +1,7 @@
+project_id: your-gcp-project-id
+load_mode: INSERT_NEW_ONLY
+primary_key_fields: []
+default_column_type: STRING
+auto_create_dataset: true
+auto_create_table: true
+auto_add_columns: true

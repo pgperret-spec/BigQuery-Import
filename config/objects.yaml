@@ -1,0 +1,17 @@
+objects:
+  - object_name: student
+    project_id: your-gcp-project-id
+    dataset_name_override: student
+    table_name_override: student
+    primary_key_fields: [student_id]
+    load_mode: UPSERT
+    file_format: CSV
+    default_column_type: STRING
+    auto_create_dataset: true
+    auto_create_table: true
+    auto_add_columns: true
+    file_settings:
+      delimiter: ","
+      encoding: utf-8
+      xml_root_element: students
+      xml_record_element: student

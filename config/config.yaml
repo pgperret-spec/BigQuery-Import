@@ -1,0 +1,32 @@
+source:
+  type: network # network | sftp
+  network_path: \\HPS\Schools\Data
+  sftp:
+    host: sftp.example.com
+    port: 22
+    username: your_user
+    password: ${SFTP_PASSWORD}
+    private_key_path: null
+    private_key_passphrase: null
+    remote_path: /exports
+    file_pattern: "*.csv"
+
+log_file: logs/pipeline.log
+log_level: INFO
+auto_create_missing_object_config: true
+bq_audit_table: null
+
+objects:
+  - object_name: student
+    source_pattern: "student_*.csv"
+    target_project: your-gcp-project
+    target_dataset: student
+    target_table: student
+    primary_key_columns: [student_id]
+    import_mode: upsert
+    delimiter: ","
+    header_row: true
+    encoding: utf-8
+    xml_row_element_path: ".//student"
+    default_column_type: STRING
+    enabled: true
